@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SafeChecker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <meta name="description" content="SafeChecker (c) Bok Consulting Pty Ltd 2026" />
+    <meta name="author" content="BokkyPooBah" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@BokkyPooBah" />
+    <meta name="twitter:creator" content="@BokkyPooBah" />
+    <meta property="og:url" content="https://github.com/bokkypoobah/Explorer/" />
+    <meta property="og:title" content="SafeChecker (c) Bok Consulting Pty Ltd 2026" />
+    <meta property="og:description" content="SafeChecker (c) Bok Consulting Pty Ltd 2026" />
+    <meta property="og:image" content="https://bokkypoobah.github.io/Explorer/images/fknchad_FkqVTzBaUAAiE8x_nobg.png" />
+
+    <link type="text/css" rel="stylesheet" href="css/vuetify_3.9.5.css" />
+    <link type="text/css" rel="stylesheet" href="css/materialdesignicons_7.4.47.css" />
+    <link type="font/woff2" href="new_docs/css/materialdesignicons-webfont.woff2" />
+    <!-- <link type="text/css" rel="stylesheet" href="css/prism_1.24.1.min.css" /> -->
+
+    <!-- <link type="text/css" rel="stylesheet" href="css/app.css" /> -->
+
+    <script src="js/dexie_3.0.3.js"></script>
+    <script src="js/ethers_5.8.0.umd.js"></script>
+    <script src="js/moment_2.24.0.js"></script>
+    <script src="js/vue_3.5.13.js"></script>
+    <script src="js/vue-router_4.5.0.js"></script>
+    <script src="js/vuetify_3.9.5.js"></script>
+    <script src="js/vuex_4.1.0.js"></script>
+    <!-- <script src="js/prism_1.24.1.min.js"></script> -->
+    <!-- <script src="js/prism-solidity_1.24.1.min.js"></script> -->
+    <!-- <script src="js/apexcharts_4.5.0.js"></script> -->
+    <!-- <script src="js/vue3-apexcharts_1.8.0.js"></script> -->
+
+    <script src="globals.js"></script>
+    <script src="functions.js"></script>
+
+    <!-- <script src="chains.js"></script>
+    <script src="config.js"></script>
+    <script src="abis.js"></script>
+    <script src="ensAddressesAndABIs.js"></script>
+    <script src="nameInfo.js"></script> -->
+
+    <!-- <script src="parseReservoir.js"></script>
+    <script src="parseOpensea.js"></script>
+    <script src="portfolioFunctions.js"></script>
+    <script src="punksAddressesAndAbis.js"></script>
+    <script src="punkImages.js"></script>
+    <script src="rulesRulesRules.js"></script>
+    <script src="samples.js"></script> -->
+
+    <!-- <script src="configModule.js"></script>
+    <script src="addressModule.js"></script>
+    <script src="addressesModule.js"></script>
+    <script src="blocksModule.js"></script>
+    <script src="nameModule.js"></script>
+    <script src="portfolioModule.js"></script>
+    <script src="punksModule.js"></script>
+    <script src="tokenModule.js"></script>
+    <script src="web3Module.js"></script> -->
+
+    <!-- <script src="renderAddress.js"></script>
+    <script src="renderBlockNumber.js"></script>
+    <script src="renderTokenId.js"></script>
+    <script src="renderTxHash.js"></script>
+    <script src="portfolioRenders.js"></script> -->
+
+    <script src="home.js"></script>
+    <!-- <script src="block.js"></script> -->
+    <!-- <script src="transaction.js"></script> -->
+    <!-- <script src="address.js"></script> -->
+    <!-- <script src="addressBook.js"></script> -->
+    <!-- <script src="addressAddress.js"></script> -->
+    <!-- <script src="addressContract.js"></script> -->
+    <!-- <script src="addressFunctions.js"></script> -->
+    <!-- <script src="addressTokens.js"></script> -->
+    <!-- <script src="addressTransactions.js"></script> -->
+    <!-- <script src="addressEvents.js"></script> -->
+    <!-- <script src="portfolio.js"></script> -->
+    <!-- <script src="punks.js"></script> -->
+    <!-- <script src="search.js"></script> -->
+    <!-- <script src="token.js"></script> -->
+
+    <!-- <script src="blocks.js"></script> -->
+    <!-- <script src="blocksBrowse.js"></script> -->
+    <!-- <script src="blocksLatest.js"></script> -->
+
+    <!-- <script src="transactions.js"></script> -->
+    <!-- <script src="transactionsLatest.js"></script> -->
+
+    <!-- <script src="name.js"></script> -->
+
+    <script src="routes.js"></script>
+
+    <link rel="icon" type="image/png" href="./images/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg" />
+    <link rel="shortcut icon" href="./images/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png" />
+    <link rel="manifest" href="./images/site.webmanifest" />
+  </head>
+  <body>
+    <div id="app">
+      <v-app>
+        <v-app-bar app density="comfortable"> <!-- <v-toolbar fixed>...</v-toolbar> -->
+          <v-avatar image="images/fknchad_FkqVTzBaUAAiE8x_nobg.png" class="ms-2"></v-avatar>
+          <v-toolbar-title class="ms-0">SafeChecker</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <!-- <v-combobox v-model="searchString" @update:model-value="search();" :items="samples" item-title="title" item-value="value" hide-details single-line label="🔍" density="compact" variant="underlined" style="width: 330px;" placeholder="block #, tx hash, address or name[.eth]">
+            <template v-slot:item="{ item, props }">
+              <v-list-item v-bind="props">
+                <v-list-item-title>{{ item.raw.subtitle }}</v-list-item-title>
+              </v-list-item>
+            </template>
+          </v-combobox>
+          <v-spacer></v-spacer>
+          <v-btn to="/" :active="mainPath == '/'" class="px-3 lowercase-btn" text>Home</v-btn> -->
+
+          <!-- <v-btn class="px-3 lowercase-btn" text>Blocks
+            <v-menu activator="parent">
+              <v-list density="compact">
+                <v-list-item to="/blocks/browse" prepend-icon="mdi-numeric-1-box-multiple-outline" density="compact">
+                  <v-list-item-title>Blocks</v-list-item-title>
+                </v-list-item>
+                <v-list-item to="/block" prepend-icon="mdi-cube-outline" density="compact">
+                  <v-list-item-title>Block</v-list-item-title>
+                </v-list-item>
+              </v-list>
+            </v-menu>
+          </v-btn> -->
+
+          <!-- <v-btn class="px-3 lowercase-btn" text>Transactions
+            <v-menu activator="parent">
+              <v-list density="compact">
+                <v-list-item to="/transactions/latest" prepend-icon="mdi-format-list-numbered" density="compact">
+                  <v-list-item-title>Latest Transactions</v-list-item-title>
+                </v-list-item>
+                <v-list-item disabled to="/transactions/search" prepend-icon="mdi-magnify" density="compact">
+                  <v-list-item-title>Search Transactions</v-list-item-title>
+                </v-list-item>
+                <v-list-item to="/transaction" prepend-icon="mdi-text-long" density="compact">
+                  <v-list-item-title>Transaction</v-list-item-title>
+                </v-list-item>
+              </v-list>
+            </v-menu>
+          </v-btn> -->
+
+          <!-- <v-btn class="px-3 lowercase-btn" text>Addresses
+            <v-menu activator="parent">
+              <v-list density="compact">
+                <v-list-item to="/address" prepend-icon="mdi-numeric" density="compact">
+                  <v-list-item-title>Address</v-list-item-title>
+                </v-list-item>
+              </v-list>
+            </v-menu>
+          </v-btn> -->
+
+          <!-- <v-btn class="px-3 lowercase-btn" text>Tokens
+            <v-menu activator="parent">
+              <v-list density="compact">
+                <v-list-item to="/token" prepend-icon="mdi-cash-multiple" density="compact">
+                  <v-list-item-title>Token</v-list-item-title>
+                </v-list-item>
+                <v-list-item to="/name" prepend-icon="mdi-alphabetical" density="compact">
+                  <v-list-item-title>ENS Name</v-list-item-title>
+                </v-list-item>
+                <v-list-item to="/punks" prepend-icon="mdi-account-cowboy-hat" density="compact">
+                  <v-list-item-title>CryptoPunks</v-list-item-title>
+                </v-list-item>
+              </v-list>
+            </v-menu>
+          </v-btn> -->
+
+          <!-- <v-btn class="px-3 lowercase-btn" text>Portfolio
+            <v-menu activator="parent">
+              <v-list density="compact">
+                <v-list-item to="/portfolio" prepend-icon="mdi-bank" density="compact">
+                  <v-list-item-title>Portfolio</v-list-item-title>
+                </v-list-item>
+                <v-list-item @click="showAddressBook();" prepend-icon="mdi-book-open-variant-outline" density="compact">
+                  <v-list-item-title>Address Book</v-list-item-title>
+                </v-list-item>
+              </v-list>
+            </v-menu>
+          </v-btn> -->
+
+          <!-- <v-btn class="px-3 lowercase-btn" text>Other
+            <v-menu activator="parent">
+              <v-list density="compact">
+                <v-list-item to="/config" prepend-icon="mdi-cog" density="compact">
+                  <v-list-item-title>Config</v-list-item-title>
+                </v-list-item>
+              </v-list>
+            </v-menu>
+          </v-btn> -->
+
+
+          <!-- <v-btn v-if="!connected" @click="connect();" variant="elevated" color="primary" class="lowercase-btn ml-3" text>Connect</v-btn>
+          <v-tooltip v-else :text="coinbase">
+            <template v-slot:activator="{ props }">
+              <v-btn v-bind="props" @click="disconnect();" variant="outlined" color="primary" class="lowercase-btn ml-3" text>Disconnect</v-btn>
+            </template>
+          </v-tooltip> -->
+        </v-app-bar>
+
+        <!-- <v-dialog v-model="searchAddress.displayDialog" width="auto">
+          <v-card max-width="800" prepend-icon="mdi-cash-multiple" :text="'View ' + searchAddress.type.replace(/erc/, 'ERC-') + ' \'' + searchAddress.name + '\' as an address or a token contract?'" title="Token Contract">
+            <template v-slot:actions>
+              <v-spacer></v-spacer>
+              <v-btn class="ms-auto lowercase-btn" prepend-icon="mdi-numeric" text="Address" color="primary" @click="searchAddress.displayDialog = false; navigateToAddress(searchString.value);"></v-btn>
+              <v-btn class="ms-auto lowercase-btn" prepend-icon="mdi-cash-multiple" text="Token Contract" color="primary" @click="searchAddress.displayDialog = false; navigateToToken((searchString && searchString.value) || searchString);"></v-btn>
+              <v-btn class="ms-auto lowercase-btn" prepend-icon="mdi-window-close" text="Cancel" color="warning" @click="searchAddress.displayDialog = false;"></v-btn>
+            </template>
+          </v-card>
+        </v-dialog> -->
+
+        <v-main>
+          <!-- <address-book></address-book> -->
+          <!-- <search></search> -->
+          <router-view v-slot="{ Component }">
+            <component :is="Component" />
+          </router-view>
+        </v-main>
+        <v-footer app fixed border class="ma-0 px-1 py-0">
+          <v-row justify="space-between" align="center">
+            <v-col class="text-left">
+              <!-- <web3></web3> -->
+            </v-col>
+            <v-col class="text-right">
+              <p class="text-caption text--disabled">
+                gm, and enjoy! <i>SafeChecker</i> &copy; Bok Consulting Pty Ltd 2026. The MIT Licence
+              </p>
+            </v-col>
+          </v-row>
+        </v-footer>
+      </v-app>
+    </div>
+    <script src="index.js"></script>
+  </body>
+</html>

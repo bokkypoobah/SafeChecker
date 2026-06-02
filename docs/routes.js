@@ -108,11 +108,11 @@ const routes = [
   //   component: Portfolio,
   //   props: true,
   // },
-  // {
-  //   path: '/config',
-  //   name: "Config",
-  //   component: Config,
-  // },
+  {
+    path: '/config',
+    name: "Config",
+    component: Config,
+  },
   {
     path: "/",
     name: "Home",

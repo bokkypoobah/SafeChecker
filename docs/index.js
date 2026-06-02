@@ -31,7 +31,7 @@ const store = new Vuex.Store({
     // addresses: addressesModule,
     // block: blockModule,
     // blocks: blocksModule,
-    // config: configModule,
+    config: configModule,
     // name: nameModule,
     // portfolio: portfolioModule,
     // punks: punksModule,
@@ -243,7 +243,7 @@ const app = Vue.createApp({
 	},
   mounted() {
     console.log(now() + " index.js - app.mounted");
-    // store.dispatch('config/loadConfig');
+    store.dispatch('config/loadConfig');
     // store.dispatch('addressBook/loadAddressBook');
     // store.dispatch('addresses/loadAddresses');
     // store.dispatch('blocks/startup');

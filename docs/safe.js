@@ -129,8 +129,8 @@ const Safe = {
       this.saveSettings();
     },
     async syncSafe() {
-      console.log(now() + " Safe - methods.syncSafe - settings: " + JSON.stringify(this.settings));
-      console.log(now() + " Safe - methods.syncSafe - store.getters['config/config']: " + JSON.stringify(store.getters['config/config']));
+      console.log(now() + " Safe - methods.syncSafe - safeAddressInput: " + this.settings.safeAddressInput);
+      // console.log(now() + " Safe - methods.syncSafe - store.getters['config/config']: " + JSON.stringify(store.getters['config/config']));
       const DEBUG = true;
 
       const safeAPIFetchOptions = {
@@ -156,7 +156,7 @@ const Safe = {
         localStorage.safeCheckerSafeTemp = JSON.stringify(data);
         console.log(now() + " Safe - methods.syncSafe - data: " + JSON.stringify(data));
       }
-
+      parseSafeAPIMultisigTransactions(data);
     },
     handleBlocksClick(block, row) {
       console.log(now() + " Safe - methods.handleBlocksClick - block: " + JSON.stringify(block, null, 2) + ", row: " + JSON.stringify(row, null, 2));

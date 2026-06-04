@@ -14,6 +14,7 @@ const store = new Vuex.Store({
         // punkEvents: '[chainId+address+blockNumber+logIndex],punkId,type',
         // portfolioAddressEvents: '[address+chainId+blockNumber+logIndex]',
         // portfolioENSEvents: '[chainId+blockNumber+logIndex]',
+        safeAPIMultisigTransactions: "[chainId+safe+nonce]",
         cache: '&objectName',
       },
     },

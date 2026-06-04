@@ -131,6 +131,12 @@ const Safe = {
     async syncSafe() {
       console.log(now() + " Safe - methods.syncSafe - safeAddressInput: " + this.settings.safeAddressInput);
       // console.log(now() + " Safe - methods.syncSafe - store.getters['config/config']: " + JSON.stringify(store.getters['config/config']));
+
+      const dbInfo = store.getters["db"];
+      console.log(now() + " Safe - methods.syncSafe - dbInfo: " + JSON.stringify(dbInfo));
+      const db = new Dexie(dbInfo.name);
+      db.version(dbInfo.version).stores(dbInfo.schemaDefinition);
+
       const DEBUG = true;
 
       const safeAPIFetchOptions = {
@@ -144,19 +150,21 @@ const Safe = {
       console.log(now() + " Safe - methods.syncSafe - safeAPIFetchOptions: " + JSON.stringify(safeAPIFetchOptions));
 
       let data;
+      const chainId = 1;
 
       if (DEBUG && localStorage.safeCheckerSafeTemp) {
         data = JSON.parse(localStorage.safeCheckerSafeTemp);
-        console.log(now() + " Safe - methods.syncSafe - parsed data: " + JSON.stringify(data));
+        // console.log(now() + " Safe - methods.syncSafe - parsed data: " + JSON.stringify(data));
       } else {
         const url = "https://api.safe.global/tx-service/eth/api/v2/safes/" + this.settings.safeAddressInput + "/multisig-transactions";
         data = await fetch(url, safeAPIFetchOptions)
           .then(res => res.json())
           .catch(err => console.error(err));
         localStorage.safeCheckerSafeTemp = JSON.stringify(data);
-        console.log(now() + " Safe - methods.syncSafe - data: " + JSON.stringify(data));
+        // console.log(now() + " Safe - methods.syncSafe - data: " + JSON.stringify(data));
       }
-      parseSafeAPIMultisigTransactions(data);
+      await parseSafeAPIMultisigTransactions(data, db, chainId);
+
     },
     handleBlocksClick(block, row) {
       console.log(now() + " Safe - methods.handleBlocksClick - block: " + JSON.stringify(block, null, 2) + ", row: " + JSON.stringify(row, null, 2));

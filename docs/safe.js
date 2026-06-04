@@ -128,10 +128,35 @@ const Safe = {
       // store.dispatch('portfolio/loadPortfolio', { inputTagOrAddress: (this.settings.selectedTagOrAddress && this.settings.selectedTagOrAddress.value) || this.settings.selectedTagOrAddress, forceUpdate: true });
       this.saveSettings();
     },
-    syncSafe() {
+    async syncSafe() {
       console.log(now() + " Safe - methods.syncSafe - settings: " + JSON.stringify(this.settings));
-      // this.$router.push({ name: 'Portfolio', params: { inputTagOrAddress: (this.settings.selectedTagOrAddress && this.settings.selectedTagOrAddress.value) || this.settings.selectedTagOrAddress } });
-      // store.dispatch('portfolio/loadPortfolio', { inputTagOrAddress: (this.settings.selectedTagOrAddress && this.settings.selectedTagOrAddress.value) || this.settings.selectedTagOrAddress, forceUpdate: true });
+      console.log(now() + " Safe - methods.syncSafe - store.getters['config/config']: " + JSON.stringify(store.getters['config/config']));
+      const DEBUG = true;
+
+      const safeAPIFetchOptions = {
+        method: 'GET',
+        headers: {
+          accept: "application/json",
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + store.getters["config/config"].safeAPIKey,
+        },
+      };
+      console.log(now() + " Safe - methods.syncSafe - safeAPIFetchOptions: " + JSON.stringify(safeAPIFetchOptions));
+
+      let data;
+
+      if (DEBUG && localStorage.safeCheckerSafeTemp) {
+        data = JSON.parse(localStorage.safeCheckerSafeTemp);
+        console.log(now() + " Safe - methods.syncSafe - parsed data: " + JSON.stringify(data));
+      } else {
+        const url = "https://api.safe.global/tx-service/eth/api/v2/safes/" + this.settings.safeAddressInput + "/multisig-transactions";
+        data = await fetch(url, safeAPIFetchOptions)
+          .then(res => res.json())
+          .catch(err => console.error(err));
+        localStorage.safeCheckerSafeTemp = JSON.stringify(data);
+        console.log(now() + " Safe - methods.syncSafe - data: " + JSON.stringify(data));
+      }
+
     },
     handleBlocksClick(block, row) {
       console.log(now() + " Safe - methods.handleBlocksClick - block: " + JSON.stringify(block, null, 2) + ", row: " + JSON.stringify(row, null, 2));

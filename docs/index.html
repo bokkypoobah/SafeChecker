@@ -41,6 +41,7 @@
     <script src="configModule.js"></script>
 
     <script src="home.js"></script>
+    <script src="safe.js"></script>
 
     <!-- <script src="chains.js"></script>
     <script src="abis.js"></script>
@@ -187,6 +188,7 @@
             </v-menu>
           </v-btn> -->
 
+          <v-btn to="/safe" :active="mainPath == '/safe'" class="px-3 lowercase-btn" text>Safe</v-btn>
           <v-btn to="/config" :active="mainPath == '/config'" class="px-3 lowercase-btn" text>Config</v-btn>
 
           <!-- <v-btn class="px-3 lowercase-btn" text>Other

@@ -109,6 +109,12 @@ const routes = [
   //   props: true,
   // },
   {
+    path: '/safe/:inputAddress?',
+    name: "Safe",
+    component: Safe,
+    props: true,
+  },
+  {
     path: '/config',
     name: "Config",
     component: Config,

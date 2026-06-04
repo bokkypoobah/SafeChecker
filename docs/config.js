@@ -304,7 +304,7 @@ const Config = {
     saveSettings() {
       // console.log(now() + " Config - methods.saveSettings - settings: " + JSON.stringify(this.settings, null, 2));
       if (this.initialised) {
-        localStorage.explorerConfigSettings = JSON.stringify(this.settings);
+        localStorage.safeCheckerConfigSettings = JSON.stringify(this.settings);
       }
     },
   },
@@ -313,8 +313,8 @@ const Config = {
 	},
   mounted() {
     console.log(now() + " Config - mounted");
-    if ('explorerConfigSettings' in localStorage) {
-      const tempSettings = JSON.parse(localStorage.explorerConfigSettings);
+    if ('safeCheckerConfigSettings' in localStorage) {
+      const tempSettings = JSON.parse(localStorage.safeCheckerConfigSettings);
       // console.log(now() + " Config - mounted - tempSettings: " + JSON.stringify(tempSettings));
       if ('version' in tempSettings && tempSettings.version == this.settings.version) {
         this.settings = tempSettings;

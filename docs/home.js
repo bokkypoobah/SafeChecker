@@ -5,7 +5,8 @@ const Home = {
         <v-card>
           <v-card-text>
             <h3 class="mt-5 mb-5">Welcome</h3>
-            <v-btn :href="'#/blocks/browse'" color="primary" variant="text" class="pa-0 lowercase-btn">View Blocks</v-btn>
+            <!-- <v-btn :href="'#/blocks/browse'" color="primary" variant="text" class="pa-0 lowercase-btn">View Blocks</v-btn> -->
+            This is a tool to check Safe transactions (WIP)
           </v-card-text>
         </v-card>
 

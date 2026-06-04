@@ -2,19 +2,24 @@ const Safe = {
   template: `
     <div>
       <v-container fluid class="pa-1">
-        <v-card>
+        <!-- <v-card>
           <v-card-text>
             <h3 class="mt-5 mb-5">Safe</h3>
-            <!-- <v-btn :href="'#/blocks/browse'" color="primary" variant="text" class="pa-0 lowercase-btn">View Blocks</v-btn> -->
-            safe.js
           </v-card-text>
-        </v-card>
+        </v-card> -->
 
-        <v-toolbar v-if="false" density="compact" class="mt-1">
+        <v-toolbar density="compact" class="mt-1">
+          <v-card-item prepend-icon="mdi-safe" title="Safe"></v-card-item>
+          <!-- <v-text-field :model-value="settings.safeAddressInput" @update:modelValue="filterUpdated($event);" variant="solo" flat density="compact" clearable prepend-inner-icon="mdi-magnify" hide-details single-line class="ml-2" style="max-width: 240px;" v-tooltip:bottom="'e.g., 123 234 345-347'"></v-text-field> -->
+          <v-text-field v-model="settings.safeAddressInput" @update:modelValue="loadSafe();" variant="solo" flat density="compact" clearable hide-details single-line class="ml-2" style="max-width: 460px;" placeholder="0x1234..."></v-text-field>
+          <v-btn :disabled="!settings.safeAddressInput" @click="syncSafe();" color="primary" icon>
+            <v-icon>mdi-refresh</v-icon>
+          </v-btn>
           <v-spacer></v-spacer>
           <v-tabs v-model="settings.tab" @update:modelValue="saveSettings();" right color="primary">
-            <v-tab prepend-icon="mdi-cube-outline" text="Latest Blocks" value="blocks" class="lowercase-btn"></v-tab>
-            <v-tab prepend-icon="mdi-format-list-bulleted" text="Latest Transactions" value="transactions" class="lowercase-btn"></v-tab>
+            <v-tab prepend-icon="mdi-text-long" text="Info" value="info" class="lowercase-btn"></v-tab>
+            <v-tab prepend-icon="mdi-tray-full" text="Queue" value="queue" class="lowercase-btn"></v-tab>
+            <v-tab prepend-icon="mdi-format-list-numbered" text="History" value="history" class="lowercase-btn"></v-tab>
           </v-tabs>
         </v-toolbar>
         <v-card>
@@ -74,6 +79,7 @@ const Safe = {
     return {
       initialised: false,
       settings: {
+        safeAddressInput: null,
         tab: null,
         version: 0,
       },
@@ -108,6 +114,25 @@ const Safe = {
     },
   },
   methods: {
+    loadSafe() {
+      console.log(now() + " Safe - methods.loadSafe - settings: " + JSON.stringify(this.settings));
+      clearTimeout(this._timerId);
+      this._timerId = setTimeout(async () => {
+        await this.loadSafeDebounced();
+      }, 500);
+
+    },
+    loadSafeDebounced() {
+      console.log(now() + " Safe - methods.loadSafeDebounced - settings: " + JSON.stringify(this.settings));
+      // this.$router.push({ name: 'Portfolio', params: { inputTagOrAddress: (this.settings.selectedTagOrAddress && this.settings.selectedTagOrAddress.value) || this.settings.selectedTagOrAddress } });
+      // store.dispatch('portfolio/loadPortfolio', { inputTagOrAddress: (this.settings.selectedTagOrAddress && this.settings.selectedTagOrAddress.value) || this.settings.selectedTagOrAddress, forceUpdate: true });
+      this.saveSettings();
+    },
+    syncSafe() {
+      console.log(now() + " Safe - methods.syncSafe - settings: " + JSON.stringify(this.settings));
+      // this.$router.push({ name: 'Portfolio', params: { inputTagOrAddress: (this.settings.selectedTagOrAddress && this.settings.selectedTagOrAddress.value) || this.settings.selectedTagOrAddress } });
+      // store.dispatch('portfolio/loadPortfolio', { inputTagOrAddress: (this.settings.selectedTagOrAddress && this.settings.selectedTagOrAddress.value) || this.settings.selectedTagOrAddress, forceUpdate: true });
+    },
     handleBlocksClick(block, row) {
       console.log(now() + " Safe - methods.handleBlocksClick - block: " + JSON.stringify(block, null, 2) + ", row: " + JSON.stringify(row, null, 2));
       this.$router.push({ name: 'Block', params: { inputBlockNumber: row.item.number } });
@@ -137,7 +162,7 @@ const Safe = {
       return null;
     },
     saveSettings() {
-      // console.log(now() + " Safe - methods.saveSettings - settings: " + JSON.stringify(this.settings, null, 2));
+      console.log(now() + " Safe - methods.saveSettings - settings: " + JSON.stringify(this.settings, null, 2));
       if (this.initialised) {
         localStorage.safeCheckerSafeSettings = JSON.stringify(this.settings);
       }

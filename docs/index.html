@@ -20,7 +20,7 @@
     <link type="font/woff2" href="new_docs/css/materialdesignicons-webfont.woff2" />
     <!-- <link type="text/css" rel="stylesheet" href="css/prism_1.24.1.min.css" /> -->
 
-    <!-- <link type="text/css" rel="stylesheet" href="css/app.css" /> -->
+    <link type="text/css" rel="stylesheet" href="css/app.css" />
 
     <script src="js/dexie_3.0.3.js"></script>
     <script src="js/ethers_5.8.0.umd.js"></script>
@@ -188,8 +188,8 @@
             </v-menu>
           </v-btn> -->
 
-          <v-btn to="/safe" :active="mainPath == '/safe'" class="px-3 lowercase-btn" text>Safe</v-btn>
-          <v-btn to="/config" :active="mainPath == '/config'" class="px-3 lowercase-btn" text>Config</v-btn>
+          <v-btn to="/safe" :active="mainPath == '/safe'" prepend-icon="mdi-safe" class="px-3 lowercase-btn" text>Safe</v-btn>
+          <v-btn to="/config" :active="mainPath == '/config'" prepend-icon="mdi-cog" class="px-3 lowercase-btn" text>Config</v-btn>
 
           <!-- <v-btn class="px-3 lowercase-btn" text>Other
             <v-menu activator="parent">

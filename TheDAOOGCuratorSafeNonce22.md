@@ -14,6 +14,25 @@ Please Review.
 
 Its the first step in A LOT of things we need to do, the entire run book is here: https://hackmd.io/@sembrestels/Ske9FDY17e
 
+<br />
+
+---
+
+### Addresses
+
+The DAO OG Curator Safe [0x47b7655Ee0fde88819F4d83B20A60223e5C6377D](https://etherscan.io/address/0x47b7655Ee0fde88819F4d83B20A60223e5C6377D) is a proxy using Safe 1.4.1 Implementation at [0x47b7655Ee0fde88819F4d83B20A60223e5C6377D](https://etherscan.io/address/0x41675C099F32341bf84BFc5382aF534df5C7461a#code) with 3 of 5 signers:
+
+1. [0x73b78d01733F883B6Ec4F15Ac42EE624Aaf53016](https://etherscan.io/address/0x73b78d01733F883B6Ec4F15Ac42EE624Aaf53016)
+1. [0x804108d394e586da248e72F18EC8a00CA32D4a10](https://etherscan.io/address/0x804108d394e586da248e72F18EC8a00CA32D4a10)
+1. [0x519d04B37bfff9667F03eA83d3346D6D85301ccb](https://etherscan.io/address/0x519d04B37bfff9667F03eA83d3346D6D85301ccb)
+1. [0x1Db3439a222C519ab44bb1144fC28167b4Fa6EE6](https://etherscan.io/address/0x1Db3439a222C519ab44bb1144fC28167b4Fa6EE6)
+1. [0x127Ac03AcFad15f7a49DD037e52d5507260E1425](https://etherscan.io/address/0x127Ac03AcFad15f7a49DD037e52d5507260E1425)
+
+
+<br />
+
+---
+
 ### Safe UI Of Transaction Nonce 22
 
 <kbd><img src="images/Image00001.png" width="400" /></kbd>  

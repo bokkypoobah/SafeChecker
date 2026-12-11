@@ -13,7 +13,7 @@ A check on The DAO OG Curator Safe Transaction Nonce 22 before execution.
 1. [Safe UI Of Transaction Nonce 22](#safe-ui-of-transaction-nonce-22)
 1. [JSON Data Of Transaction Nonce 22](#json-data-of-transaction-nonce-22)
 1. [hashToApprove for Transaction Nonce 22](#hashtoapprove-for-transaction-nonce-22)
-1. [Multisend Steps 1, 2, 4 and 5](#hashtoapprove-for-transaction-nonce-22)
+1. [Multisend Steps 1, 2, 4 and 5](#multisend-steps-1-2-4-and-5)
 
 <br />
 

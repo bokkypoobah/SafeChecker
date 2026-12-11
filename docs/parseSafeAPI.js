@@ -4,8 +4,8 @@ async function parseSafeAPIMultisigTransactions(data, db, chainId) {
   // console.log(now() + " parseSafeAPIMultisigTransactions - data: " + JSON.stringify(data, null, 2));
 
   const records = [];
-  for (const result of data.results) {
-    console.log(now() + " parseSafeAPIMultisigTransactions - result: " + JSON.stringify(result, null, 2));
+  for (const [index, result] of data.results.entries()) {
+    console.log(now() + " parseSafeAPIMultisigTransactions - result[" + index + "]: " + JSON.stringify(result, null, 2));
     records.push({ chainId, ...result });
   }
 

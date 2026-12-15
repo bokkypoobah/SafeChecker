@@ -14,6 +14,7 @@ A check on The DAO OG Curator Safe Transaction Nonce 22 before execution.
 1. [JSON Data Of Transaction Nonce 22](#json-data-of-transaction-nonce-22)
 1. [hashToApprove for Transaction Nonce 22](#hashtoapprove-for-transaction-nonce-22)
 1. [Multisend Steps 1, 2, 4 and 5](#multisend-steps-1-2-4-and-5)
+1. [Multisend Step 3](#multisend-step-3)
 
 <br />
 
@@ -377,7 +378,7 @@ This step calls [0x52016A661a6cd35d88d30297E8840998ac3Db756](https://etherscan.i
 
 ---
 
-### Multisend Step 2
+### Multisend Step 3
 
 #### JSON Data From Previous Section
 
@@ -409,3 +410,7 @@ This step calls [0x52016A661a6cd35d88d30297E8840998ac3Db756](https://etherscan.i
   }
 },
 ```
+
+This step calls [0x52016A661a6cd35d88d30297E8840998ac3Db756](https://etherscan.io/address/0x52016A661a6cd35d88d30297E8840998ac3Db756) *TheDAO Staking Withdrawal Multisig* `swapOwner(prevOwner, oldOwner, newOwner)` with `prevOwner` set to [0x5256d6d94eD14667fa1661a99F5B142B1e051B8e](https://etherscan.io/address/0x5256d6d94eD14667fa1661a99F5B142B1e051B8e), `oldOwner` set to [0x47b7655Ee0fde88819F4d83B20A60223e5C6377D](https://etherscan.io/address/0x47b7655Ee0fde88819F4d83B20A60223e5C6377D) *TheDAO OG Curator Safe* and `newOwner` set to [0xa0526349A100618Ee4f981B016a51c53fF0DEC07](https://etherscan.io/address/0xa0526349A100618Ee4f981B016a51c53fF0DEC07) *Slow Safe*.
+
+At 14:58 Tue 15 Dec 2026, `getOwners()` returned [0x5256d6d94eD14667fa1661a99F5B142B1e051B8e](https://etherscan.io/address/0x5256d6d94eD14667fa1661a99F5B142B1e051B8e) and [0x47b7655Ee0fde88819F4d83B20A60223e5C6377D](https://etherscan.io/address/0x47b7655Ee0fde88819F4d83B20A60223e5C6377D) *TheDAO OG Curator Safe*.

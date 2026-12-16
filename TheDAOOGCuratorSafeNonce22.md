@@ -53,6 +53,7 @@ Other addresses:
 1. [0x52016A661a6cd35d88d30297E8840998ac3Db756](https://etherscan.io/address/0x52016A661a6cd35d88d30297E8840998ac3Db756) *TheDAO Staking Withdrawal Multisig*
 1. [0xa55e47C835ACD377da79D57162117D9B5Ecf3496](https://etherscan.io/address/0xa55e47C835ACD377da79D57162117D9B5Ecf3496) [Assertions](Assertions_0xa55e47C835ACD377da79D57162117D9B5Ecf3496.md)
 1. [0xa0526349A100618Ee4f981B016a51c53fF0DEC07](https://etherscan.io/address/0xa0526349A100618Ee4f981B016a51c53fF0DEC07) *Slow Safe*
+1. [0x5256d6d94eD14667fa1661a99F5B142B1e051B8e](https://etherscan.io/address/0x5256d6d94eD14667fa1661a99F5B142B1e051B8e) *Fast Safe thedaofund.eth*
 
 <br />
 
@@ -411,6 +412,6 @@ This step calls [0x52016A661a6cd35d88d30297E8840998ac3Db756](https://etherscan.i
 },
 ```
 
-This step calls [0x52016A661a6cd35d88d30297E8840998ac3Db756](https://etherscan.io/address/0x52016A661a6cd35d88d30297E8840998ac3Db756) *TheDAO Staking Withdrawal Multisig* `swapOwner(prevOwner, oldOwner, newOwner)` with `prevOwner` set to [0x5256d6d94eD14667fa1661a99F5B142B1e051B8e](https://etherscan.io/address/0x5256d6d94eD14667fa1661a99F5B142B1e051B8e), `oldOwner` set to [0x47b7655Ee0fde88819F4d83B20A60223e5C6377D](https://etherscan.io/address/0x47b7655Ee0fde88819F4d83B20A60223e5C6377D) *TheDAO OG Curator Safe* and `newOwner` set to [0xa0526349A100618Ee4f981B016a51c53fF0DEC07](https://etherscan.io/address/0xa0526349A100618Ee4f981B016a51c53fF0DEC07) *Slow Safe*.
+This step calls [0x52016A661a6cd35d88d30297E8840998ac3Db756](https://etherscan.io/address/0x52016A661a6cd35d88d30297E8840998ac3Db756) *TheDAO Staking Withdrawal Multisig* `swapOwner(prevOwner, oldOwner, newOwner)` with `prevOwner` set to [0x5256d6d94eD14667fa1661a99F5B142B1e051B8e](https://etherscan.io/address/0x5256d6d94eD14667fa1661a99F5B142B1e051B8e) *Fast Safe thedaofund.eth*, `oldOwner` set to [0x47b7655Ee0fde88819F4d83B20A60223e5C6377D](https://etherscan.io/address/0x47b7655Ee0fde88819F4d83B20A60223e5C6377D) *TheDAO OG Curator Safe* and `newOwner` set to [0xa0526349A100618Ee4f981B016a51c53fF0DEC07](https://etherscan.io/address/0xa0526349A100618Ee4f981B016a51c53fF0DEC07) *Slow Safe*.
 
-At 14:58 Tue 15 Dec 2026, `getOwners()` returned [0x5256d6d94eD14667fa1661a99F5B142B1e051B8e](https://etherscan.io/address/0x5256d6d94eD14667fa1661a99F5B142B1e051B8e) and [0x47b7655Ee0fde88819F4d83B20A60223e5C6377D](https://etherscan.io/address/0x47b7655Ee0fde88819F4d83B20A60223e5C6377D) *TheDAO OG Curator Safe*.
+At 14:58 Tue 15 Dec 2026, `getOwners()` returned [0x5256d6d94eD14667fa1661a99F5B142B1e051B8e](https://etherscan.io/address/0x5256d6d94eD14667fa1661a99F5B142B1e051B8e) *Fast Safe thedaofund.eth* and [0x47b7655Ee0fde88819F4d83B20A60223e5C6377D](https://etherscan.io/address/0x47b7655Ee0fde88819F4d83B20A60223e5C6377D) *TheDAO OG Curator Safe*.

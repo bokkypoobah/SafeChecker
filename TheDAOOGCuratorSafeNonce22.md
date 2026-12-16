@@ -299,6 +299,90 @@ This is a call to [0xa55e47C835ACD377da79D57162117D9B5Ecf3496](https://etherscan
   - "0x0000000000000000000000000000000000000000000000000000000000000001" // 1
 - "unknown signer" // message
 
+The bytes input above consist of the target contract address and a call to `0x3efa16b7` mapping to `read((uint8,uint8,bytes,(uint8,bytes)[]),bytes4,(uint8,uint8,bytes,(uint8,bytes)[])[])` from https://4byte.sourcify.dev/?q=0x3efa16b7
+
+The code for read from [*Assertions*](Assertions_0xa55e47C835ACD377da79D57162117D9B5Ecf3496.md):
+
+```solidity
+/**
+ * @notice Constructs a staticcall from runtime-resolved calldata
+ *         segments (selector ++ each resolved arg in order), executes
+ *         it against a runtime-resolved target, and returns the call's
+ *         raw returndata
+ * @dev The runtime-argument primitive ERC-8211 fetchers cannot express
+ *      (a STATIC_CALL fetcher's calldata is fixed at encoding time):
+ *      any external function becomes callable with computed arguments,
+ *      so any deployed view or pure contract extends the assertion
+ *      vocabulary without touching this contract. `target` must
+ *      resolve to a clean address word. `args` are calldata SEGMENTS,
+ *      not necessarily one per Solidity argument: each resolved
+ *      value's FULL bytes are appended in order, exactly the
+ *      standard's CALL_DATA routing: a RAW_BYTES segment carries any
+ *      literal span (head words, pre-encoded tails), a STATIC_CALL
+ *      segment computes a span at judge time (word-returning
+ *      operands contribute exactly 32 bytes; a segment resolving
+ *      to any other length shifts everything after it, so the encoder
+ *      owns the layout, and `get` is the primitive that computes
+ *      the layout here instead). Segment constraints are validated on
+ *      the resolved values, turning any argument into an inline
+ *      assert. The returndata is returned via a raw assembly return,
+ *      so a read nests inside any operand exactly like the call it
+ *      constructed. Reverts with InvalidAddressWord (index 0) when
+ *      the target word has dirty upper bytes, CallFailed when the
+ *      target has no code or the constructed call reverts, and
+ *      ConstraintFailed identifying the operand (target is operand 0,
+ *      args follow at their index + 1) on a violated constraint.
+ * @param target The input parameter resolving to the call's target
+ *        address
+ * @param selector The 4-byte function selector the segments follow
+ * @param args The calldata segments, appended in order after the
+ *        selector (may be empty for a selector-only call)
+ */
+function read(InputParam calldata target, bytes4 selector, InputParam[] calldata args) external view {
+    address callTarget = _asAddress(_firstWord(_resolve(target, "", 0, 0)), 0);
+    bytes memory callData = abi.encodePacked(selector);
+    for (uint256 i = 0; i < args.length; i++) {
+        callData = bytes.concat(callData, _resolve(args[i], "", 0, i + 1));
+    }
+    bytes memory result = _staticCall(callTarget, callData);
+    assembly ("memory-safe") {
+        return(add(result, 32), mload(result))
+    }
+}
+```
+
+The call to `read((uint8,uint8,bytes,(uint8,bytes)[]),bytes4,(uint8,uint8,bytes,(uint8,bytes)[])[])` has the following parameters:
+
+- Substep 1
+ - "2"
+ - "0"
+ - "0x000000000000000000000000c011ec7f6faaaa37de5923d2c6206c9597d16bc7"
+ - []
+- Substep 2
+ - 0x223c2c94 `reduceWords(bytes,address,bytes,uint256[],uint8,uint8,bytes32)`
+ - "2"
+ - "0"
+ - Tuple
+  - "736"
+  - "0xc011ec7f6fAAaa37DE5923D2c6206C9597D16bc7"
+  - "224"
+  - "640"
+  - "0"
+  - "2"
+ - []
+- Substep 3
+ - "2"
+ - "1"
+ - "0xa55e47C835ACD377da79D57162117D9B5Ecf3496"
+ - `read(...)`
+  - "2"
+  - "0"
+  - "0x00000000000000000000000009e4a7ef82674badd27a02e19f3d3e5a1903ea1f" // Call to [0x09e4a7ef82674badd27a02e19f3d3e5a1903ea1f](https://etherscan.io/address/0x09e4a7ef82674badd27a02e19f3d3e5a1903ea1f#code)
+  - []
+ - Substep 3a
+  - 0xa391c15b `div(uint256,uint256)`
+
+Too hard to trace through the exact mechanics, but this is a read only call to check the presence of an address in a list of addresses.
 
 This step is meant to check that this transaction is executed by one of the following signers, from https://hackmd.io/@sembrestels/Ske9FDY17e:
 - [0x519d04B37bfff9667F03eA83d3346D6D85301ccb](https://etherscan.io/address/0x519d04B37bfff9667F03eA83d3346D6D85301ccb) *curator.griff.eth*
